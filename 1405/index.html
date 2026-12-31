@@ -1,57 +1,382 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" manifest="cache.appcache">
 <head>
-<meta charset="utf-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=e42cd0f5-f6ce-406e-9be3-0ed82e94de03
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>webkit 14.05</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PS4 9.00-14.05 Jailbreak</title>
 <style>
+/* ===== UI: base & layout (options rail width: 23rem; keep .wrap padding-right, .ver-pill right and #footer right in sync) ===== */
+*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font:16px/1.4 "Segoe UI","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  color:#ffe566;
+  background:#1848c8;
+  min-height:100%;
+  overflow-x:hidden;
+}
+.wrap{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  min-height:100vh;padding:1.4rem 2rem 2.8rem;padding-right:25rem;
+}
+#splash{
+  -webkit-box-flex:1;-webkit-flex:1 0 auto;flex:1 0 auto;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-justify-content:center;justify-content:center;
+}
+#splash[hidden],#loader[hidden]{display:none!important}
+.main{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-align-items:center;align-items:center;
+  padding:0 0 .5rem;
+}
+.ver-pill{
+  position:fixed;top:1rem;right:24.2rem;z-index:30;
+  padding:.38rem 1.05rem;border-radius:999px;background:#1239a8;
+  border:2px solid #ffe566;color:#ffe566;font-size:1rem;font-weight:800;
+  letter-spacing:.02em;
+}
+#homeCard{
+  width:min(860px,100%);margin:0 auto;padding:1.7rem 2.6rem 1.5rem;text-align:center;
+  background:#1239a8;border:2px solid #2a5fd4;border-radius:26px;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+}
+.home-deco{text-align:center;margin-bottom:.9rem;-webkit-box-ordinal-group:0;order:-2}
+.home-title{
+  font-size:3.9rem;font-weight:900;letter-spacing:.01em;line-height:1.05;color:#ffe566;
+}
+.home-title .wk{color:#fff;-webkit-text-fill-color:#fff}
+.home-div{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  margin:.7rem auto 0;color:#ffe566;
+}
+.home-div i{display:block;width:150px;height:2px;background:#ffe566;border-radius:2px;margin:0 .5rem;opacity:.85}
+.home-div .home-lock{display:block;width:26px;height:26px}
+.startrow{width:100%;max-width:36rem;margin:.4rem auto .7rem;-webkit-box-ordinal-group:0;order:-1}
+#run{
+  display:block;position:relative;width:100%;border:0;border-radius:999px;
+  background:#ffe566;
+  color:#1239a8;font:inherit;font-size:2.25rem;font-weight:800;padding:1.05rem 3.4rem;letter-spacing:.01em;
+  cursor:pointer;
+}
+#run:disabled{opacity:.75;cursor:default}
+button:focus,.mini:focus,a:focus{outline:3px solid #fff;outline-offset:2px}
+.settings .mini{cursor:pointer}
+#run.retry{background:#ffd000}
+#sub{margin:.75rem 0 0;color:#d7e2ff;font-size:1.15rem;font-weight:700}
+#homeInfo{
+  width:min(860px,100%);margin:1rem auto 0;padding:1rem 1.6rem .95rem;text-align:center;
+  background:#1239a8;border:2px solid #2a5fd4;border-radius:22px;
+}
+#homeInfo .label,#loaderInfo .label{
+  margin:0 0 .55rem;font-size:1.02rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:#ffe566;
+}
+.hi-row{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;
+  -webkit-justify-content:center;justify-content:center;margin:-.3rem;
+}
+.hi-chip{
+  margin:.35rem;padding:.5rem 1.15rem;border:1.5px solid #2a5fd4;border-radius:999px;
+  background:#1848c8;font-size:1.18rem;white-space:nowrap;
+}
+.hi-chip .k{color:#ffe566;font-weight:800;margin-right:.45rem}
+.hi-chip b{color:#fff;font-weight:800}
+.hi-br{-webkit-flex-basis:100%;flex-basis:100%;width:100%;height:0}
+.hi-chip.ok{background:rgba(255,229,102,.16);border-color:#ffe566}
+.hi-chip.ok .k,.hi-chip.ok b{color:#ffe566}
+.hi-chip.off b{color:#b8c7ef}
 
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000;color:#eee}
-body{font:13px/1.55 "Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
-#hdr{padding:14px 18px;border-bottom:1px solid #292929;background:#000;display:flex;align-items:center;gap:12px;flex:0 0 auto}
-#hdr b{font-size:14px;font-weight:400;letter-spacing:2px;color:#fff}
-#hdr span{font-size:11px;letter-spacing:1px;color:#888}
-#hdr .st{margin-left:auto;font-size:11px;letter-spacing:1px;color:#aaa}
-#hdr .st.ok{color:#fff}
-#hdr .st.bad{color:#f66}
-#hdr .st.run{color:#ddd}
-#log{flex:1 1 auto;overflow-y:auto;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.7;color:#ddd}
-#log .ok{color:#fff}
-#log .bad{color:#ff7777}
-#log .warn{color:#bbb}
-#log .dim{color:#666}
-#bar{height:1px;background:#222;flex:0 0 1px}
-#bar i{display:block;height:100%;width:0;background:#ddd;transition:width .3s}
-#bar.bad i{background:#f66}
-#bar.ok i{background:#fff}
-#foot{padding:10px 18px;border-top:1px solid #292929;background:#000;flex:0 0 auto;color:#777;font-size:11px;letter-spacing:1px}
-#b,#btn-hen,#payload-select,#btn-log{display:none!important}
-#msg,#out{display:none!important}
+/* Loader */
+#loader{
+  position:relative;width:100%;min-height:0;
+  -webkit-box-flex:1;-webkit-flex:1 0 auto;flex:1 0 auto;
+  padding:.4rem 0 1rem;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+}
+#loader .postjb-card{
+  width:min(860px,100%);margin:0 auto;padding:1.6rem 2.6rem 1.5rem;text-align:center;
+  background:#1239a8;border:2px solid #2a5fd4;border-radius:26px;
+}
+#status.pill-run,#statusMsg .pill-run{
+  display:block;width:100%;max-width:36rem;margin:.2rem auto .8rem;
+  border:0;border-radius:999px;
+  background:#ffe566;
+  color:#1239a8;font-size:2.25rem;font-weight:800;padding:1.05rem 3.4rem;
+}
+#status{display:none}
+body.running #status{display:block}
+#elapsedMsg{
+  margin:.7rem 0 .15rem;color:#ffe566;font-weight:800;font-size:1.9rem;
+  letter-spacing:.04em;display:none;font-variant-numeric:tabular-nums;
+}
+/* No live clock during jailbreak - only final time on done/fail */
+body.done #elapsedMsg,body.fail #elapsedMsg{display:block}
+#msg{display:none;margin:.1rem auto .55rem;font-size:1.9rem;font-weight:800;letter-spacing:.06em}
+#msg.ok{color:#ffe566}
+#msg.bad{color:#ff8a8a}
+#successMsg,#failMsg{display:none;margin:.1rem auto .55rem;font-size:1.15rem;font-weight:800}
+#successMsg{
+  width:100%;max-width:36rem;border:0;border-radius:999px;
+  background:#ffe566;
+  color:#1239a8;font-size:2.35rem;font-weight:800;letter-spacing:.02em;
+  padding:1rem 3.4rem;margin:.2rem auto .1rem;
+  text-align:center;
+}
+#failMsg{
+  padding:.55rem 1.2rem;border-radius:999px;
+  background:rgba(248,113,113,.18);border:1px solid rgba(248,113,113,.45);
+  color:#ffb4b4;
+}
+body.done #status,body.fail #status{display:none!important}
+body.done #msg,body.done #successMsg{display:block}
+body.fail #msg,body.fail #failMsg{display:block}
+#loaderInfo{
+  width:min(860px,100%);margin:1rem auto 0;padding:1rem 1.6rem .95rem;text-align:center;
+  background:#1239a8;border:2px solid #2a5fd4;border-radius:22px;
+}
+#loaderInfo .label + .hi-row + .label{margin-top:.55rem}
 
+/* ===== UI: options rail ===== */
+.settings{
+  position:fixed;top:0;right:0;bottom:0;width:23rem;z-index:40;
+  overflow-y:auto;padding:1.35rem 1.25rem 1.8rem;text-align:left;
+  background:#1239a8;
+  border-left:1px solid rgba(255,229,102,.28);
+}
+.settings .label{margin:0 0 .85rem;font-size:1.15rem;font-weight:800;color:#ffe566;letter-spacing:.01em}
+.settings .label.slim{margin:1.15rem 0 .45rem;font-size:.92rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe566}
+.settings .hint{color:#d7e2ff;opacity:.9;font-size:.95rem;font-weight:700;margin:.45rem 0 0}
+.settings .opt{
+  display:block;width:100%;min-height:3.3rem;padding:.85rem 1rem;margin:0;
+  border-radius:14px;text-align:center;font:inherit;cursor:default;
+  background:rgba(255,229,102,.12);border:1.5px solid #ffe566;
+  color:#ffe566;
+}
+.settings .opt .t{display:block;font-size:1.05rem;font-weight:800}
+.settings .opt .d{display:block;font-size:.92rem;color:#d7e2ff;margin-top:.2rem;font-weight:700}
+.settings .chip-row{margin:.35rem 0 0}
+.settings .mini{
+  display:inline-block;margin:.25rem .25rem 0 0;padding:.45rem .75rem;border-radius:999px;
+  background:#1848c8;border:1.5px solid #2a5fd4;color:#ffe566;font-weight:800;font-size:.95rem;
+}
+.settings .mini.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
+
+#footer{
+  position:fixed;left:0;right:23rem;bottom:.7rem;margin:0;padding:0;z-index:2;
+  text-align:center;color:#d7e2ff;font-size:.95rem;font-weight:700;pointer-events:none;
+}
+#footer a{pointer-events:auto;color:#ffe566;text-decoration:none}
+#footer b{font-weight:800}
+
+#wrap,#out,#state,#ramBox,#spin{display:none!important}
+body.running #splash,body.done #splash,body.fail #splash{display:none!important}
+body.running #loader,body.done #loader,body.fail #loader{display:-webkit-box;display:-webkit-flex;display:flex}
+
+/* ===== UI: narrow screens - options move below the main card instead of disappearing ===== */
+@media (max-width:1100px){
+  .wrap{padding:1.1rem 1.4rem 1.4rem}
+  .settings{position:static;width:min(860px,100%);margin:1rem auto 0;border:2px solid #2a5fd4;border-radius:22px}
+  .ver-pill{right:1rem}
+  #footer{position:static;margin-top:1rem}
+  .home-title{font-size:2.6rem}
+}
+
+/* ===== UI: large TVs (1080p) - bigger cards so the title stays on one line ===== */
+@media (min-width:1500px) and (min-height:781px){
+  #homeCard,#homeInfo,#loader .postjb-card,#loaderInfo{width:min(1040px,100%)}
+  #homeCard{padding:2.1rem 3rem 1.9rem}
+  #loader .postjb-card{padding:1.9rem 3rem 1.8rem}
+  .home-title{font-size:4.5rem}
+  .home-div i{width:180px}
+  .startrow,#status.pill-run,#statusMsg .pill-run,#successMsg{max-width:42rem}
+  #run,#status.pill-run,#statusMsg .pill-run{font-size:2.5rem;padding:1.2rem 3.6rem}
+  #successMsg{font-size:2.6rem;padding:1.15rem 3.6rem}
+  #elapsedMsg,#msg{font-size:2.1rem}
+  .hi-chip{font-size:1.3rem;padding:.58rem 1.3rem}
+  .rstep{font-size:1.12rem;padding:.45rem 1.1rem}
+}
+
+/* ===== UI: short TV screens - keep everything on one screen without scrolling ===== */
+@media (min-width:1101px) and (max-height:780px){
+  .wrap{padding-top:1rem;padding-bottom:2.4rem}
+  #homeCard{padding:1.35rem 2.4rem 1.2rem}
+  #loader .postjb-card{padding:1.15rem 2.4rem 1.1rem}
+  .home-deco{margin-bottom:.65rem}
+  .home-title{font-size:3.5rem}
+  .home-div{margin-top:.5rem}
+  .startrow{margin:.25rem auto .5rem}
+  #run{font-size:2.05rem;padding:.85rem 3.4rem}
+  #sub{margin-top:.55rem}
+  #homeInfo,#loaderInfo{margin-top:.8rem;padding:.8rem 1.6rem .75rem}
+  #status.pill-run,#statusMsg .pill-run{font-size:2.05rem;padding:.8rem 3.4rem;margin:.1rem auto .6rem}
+  #successMsg{font-size:2.1rem;padding:.75rem 3.4rem}
+  #elapsedMsg{font-size:1.7rem;margin:.5rem 0 .1rem}
+  #msg{font-size:1.7rem;margin:.05rem auto .4rem}
+  .rstep{padding:.3rem .85rem;font-size:.98rem}
+}
+
+
+.recent-head{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;gap:.5rem;margin:1.15rem 0 .45rem}
+.recent-head .label.slim{margin:0}
+.recent-head .mini{cursor:pointer;-webkit-user-select:none;user-select:none}
+.history{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:0;margin:.35rem 0 0}
+.hrow{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:.42rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem}
+.hrow:last-child{border:0}
+.hrow .ok{color:#7dffb3}.hrow .fail{color:#ff8a8a}.hrow .hang{color:#ffc857}
+.hrow .hmeta{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.1rem;min-width:0}
+.hrow .hdate{display:block;font-weight:600;color:#c3d2f5;font-variant-numeric:tabular-nums;font-size:.82rem}
+.hrow .hdur{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800}
+#historyEmpty{margin:.35rem 0 0;color:#c3d2f5;font-size:.9rem}
+#historyEmpty[hidden]{display:none!important}
+.settings .mini.model-pick.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
+#runSteps{display:none}
+body.running #runSteps,body.done #runSteps{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.6rem;margin:.3rem 0 0}
+body.fail #runSteps{display:none!important}
+.rstep{padding:.38rem .95rem;border-radius:999px;font-size:1.02rem;font-weight:700;border:1px solid rgba(255,255,255,.22);color:#c3d2f5;background:rgba(18,57,168,.35)}
+.rstep.active{border-color:#ffe566;color:#ffe566;background:#1239a8;font-weight:700}
+.rstep.done{border-color:#5fe39a;color:#5fe39a;background:rgba(20,90,55,.45)}
+
+#b{
+  display:block;position:relative;width:100%;border:0;border-radius:999px;
+  background:#ffe566;
+  color:#1239a8;font:inherit;font-size:2.25rem;font-weight:800;padding:1.05rem 3.4rem;letter-spacing:.01em;
+  cursor:pointer;
+}
+#b:disabled,#b.off{opacity:.75;cursor:default}
+#doneLabel{display:none;margin:.1rem auto .55rem;font-size:1.9rem;font-weight:800;letter-spacing:.06em}
+#doneLabel.ok{color:#ffe566}
+#doneLabel.bad{color:#ff8a8a}
+body.done #doneLabel,body.fail #doneLabel{display:block}
+#dbgStage{display:none;margin:.7rem auto 0;padding:.7rem 1.25rem;max-width:460px;text-align:left;border-radius:14px;background:rgba(10,36,114,.55);border:1px solid rgba(255,255,255,.16);font-size:1.12rem;line-height:1.42}
+body.running .postjb-card,body.done .postjb-card{padding:1.1rem 2.2rem 1.1rem}
+body.running footer,body.done footer{position:static;margin:.75rem 0 .3rem}
+body.running #dbgStage,body.done #dbgStage{display:block}
+body.fail #dbgStage,body.done .st-note{display:none!important}
+.st-row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:.12rem 0;color:rgba(195,210,245,.48);font-weight:600}
+.st-row .st-l{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:.55rem}
+.st-row .st-ic{width:1.1rem;text-align:center;font-weight:800}
+.st-row.done{color:#5fe39a}
+.st-row.active{color:#ffe566;font-weight:800}
+.st-note{margin:.5rem 0 0;padding-top:.45rem;border-top:1px solid rgba(255,255,255,.16);font-size:1rem;font-weight:700;color:#e6efff;text-align:center;line-height:1.35}
+#msg,#log,#hdr-st,#bar,#payload-select,#btn-hen{display:none!important}
 </style>
 </head>
 <body>
-<div id="hdr">
-  <b>OUTPUT</b>
-  <span id="hdr-fw">PS4 14.05</span>
-  <div id="hdr-st" class="st">READY</div>
+<div class="wrap">
+  <div class="ver-pill" id="appVer">9.00-14.05</div>
+
+  <div id="splash" aria-hidden="false">
+    <main class="main">
+      <section class="hero card home-panel" id="homeCard">
+        <div class="home-deco" aria-hidden="true">
+          <div class="home-title"><span class="wk">PS4</span> 9.00 - 14.05 Jailbreak</div>
+          <div class="home-div">
+            <i></i>
+          <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#ffe566"/>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="#ffe566" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="15.3" r="1.6" fill="#fff"/>
+            <rect x="11.3" y="15.8" width="1.4" height="3" rx=".7" fill="#fff"/>
+          </svg>
+            <i></i>
+          </div>
+        </div>
+        <div class="startrow">
+          <button id="b" type="button">Start</button>
+        </div>
+        <p id="sub" aria-live="polite">Press Start when ready</p>
+      </section>
+
+      <section class="card home-info" id="homeInfo" aria-label="Console info">
+        <p class="label">Console</p>
+        <div class="hi-row">
+          <div class="hi-chip"><span class="k">Model</span><b id="hiModel">-</b></div>
+          <div class="hi-chip"><span class="k">FW</span><b id="hiFw">14.05</b></div>
+          <div class="hi-chip"><span class="k">Chain</span><b id="hiChain">FontFace</b></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <main id="loader" hidden>
+    <section class="hero card center postjb-card home-panel">
+      <div class="home-deco" aria-hidden="true">
+        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 9.00 - 14.05 Jailbreak</div>
+        <div class="home-div">
+          <i></i>
+          <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#ffe566"/>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="#ffe566" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="15.3" r="1.6" fill="#fff"/>
+            <rect x="11.3" y="15.8" width="1.4" height="3" rx=".7" fill="#fff"/>
+          </svg>
+          <i></i>
+        </div>
+      </div>
+      <p class="pill-run" id="status" aria-live="polite">Preparing...</p>
+      <div id="runSteps" aria-label="Progress">
+        <span class="rstep" data-step="1">1. Preparing</span>
+        <span class="rstep" data-step="2">2. Jailbreaking</span>
+        <span class="rstep" data-step="3">3. Done</span>
+      </div>
+      <div id="dbgStage" aria-live="polite"><div class="st-row" data-st="0"><span class="st-l"><span class="st-ic">&#9675;</span><span>Loading WebKit</span></span></div><div class="st-row" data-st="1"><span class="st-l"><span class="st-ic">&#9675;</span><span>Preparing memory</span></span></div><div class="st-row" data-st="2"><span class="st-l"><span class="st-ic">&#9675;</span><span>Starting worker</span></span></div><div class="st-row" data-st="3"><span class="st-l"><span class="st-ic">&#9675;</span><span>Scanning memory</span></span></div><div class="st-row" data-st="4"><span class="st-l"><span class="st-ic">&#9675;</span><span>Setting up kernel</span></span></div><div class="st-row" data-st="5"><span class="st-l"><span class="st-ic">&#9675;</span><span>Loading GoldHEN</span></span></div><div class="st-note">Tip: After caching this page, exit and turn off internet for 7-9s. Online takes 83s.</div></div>
+      <p id="elapsedMsg">0s</p>
+      <p id="doneLabel" aria-live="polite">DONE</p>
+      <div id="successMsg" aria-live="polite">Jailbroken</div>
+      <div id="failMsg" aria-live="polite">Jailbreak failed - refresh the page and try again</div>
+    </section>
+
+    <section class="card postjb-info" id="loaderInfo" aria-label="Payloads and console">
+      <p class="label">Payloads</p>
+      <div id="payloadList" class="hi-row">
+        <div id="plGoldhen" class="hi-chip off"><span class="k">GoldHEN</span><b id="plGoldhenTag">WAIT</b></div>
+      </div>
+      <p class="label">Console</p>
+      <div class="hi-row postjb-meta">
+        <div class="hi-chip"><span class="k">Model</span><b id="ldModel">-</b></div>
+        <div class="hi-chip"><span class="k">FW</span><b id="ldFw">14.05</b></div>
+        <div class="hi-chip"><span class="k">Chain</span><b id="ldChain">FontFace</b></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="settings card" id="settingsPanel" aria-label="Options">
+    <p class="label">Options</p>
+    <p class="label slim">Payload</p>
+    <div class="opt" id="payloadTile">
+      <span class="t">GoldHEN</span>
+      <span class="d" id="payloadVer">v2.4b19.3</span>
+    </div>
+    <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.05</p>
+    <div class="recent-head">
+      <p class="label slim">Recent</p>
+      <span class="mini" id="historyClear" tabindex="0" role="button">Clear Log</span>
+    </div>
+    <div id="historyList" class="history"></div>
+    <p class="hint" id="historyEmpty">No runs yet</p>
+  </section>
+
+  <footer id="footer"><b>Developed by <a href="https://github.com/X-F1REBALL-X" target="_blank" rel="noopener">X-F1REBALL-X</a></b></footer>
 </div>
-<div id="bar"><i id="fill"></i></div>
-<div id="log"></div>
-<div id="foot">© mansoor0x</div>
-<!-- Hidden compatibility controls: retained for the original script. -->
-<button id="b" type="button" aria-hidden="true" tabindex="-1">ROOT</button>
-<select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
-<button id="btn-hen" type="button" disabled>GOLDHEN</button>
-<a id="btn-log" href="results.log">LOG</a>
-<div id="msg" style="display:none"></div>
+
+<div id="msg"></div>
+<div id="log" hidden></div>
+<p id="hdr-st" hidden></p>
+<div id="bar" hidden><i id="fill"></i></div>
+<select id="payload-select" disabled hidden><option value="goldhen" selected>GoldHEN</option></select>
+<button id="btn-hen" type="button" disabled hidden>GoldHEN</button>
+
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
 var __lastP=-1;
@@ -513,8 +838,8 @@ function run(){
               try{
                 plog("X1408S-WENTER","workerProbe start");
                 try{ doSys(20,0n,0n,0n,0n,0n,pg398++); ourPid=RW.read32(SCR)>>>0; plog("X1408S-G-T0","getpid rv=0x"+ourPid.toString(16)+" pg="+pg398); }catch(e){ plog("X1408S-G-T0ERR",String(e)); }
-                plog("X1408S-WORKER-SPAWN","url=/rpc_worker.js");
-                try{ worker398=new Worker("rpc_worker.js?v="+Date.now()); }catch(e){ plog("X1408S-WSPAWNERR",String(e)); return; }
+                plog("X1408S-WORKER-SPAWN","url=rpc_worker.js");
+                try{ worker398=new Worker("rpc_worker.js"); }catch(e){ plog("X1408S-WSPAWNERR",String(e)); return; }
                 plog("X1408S-WORKER-SPAWNED","ok");
                 keep.push(worker398);
                 rpc398=makeRpc398(worker398);
@@ -685,7 +1010,7 @@ function run(){
                   var w2pairs=[[0x1337beef,0x4242cafe],[0x2b2b2b2b,0x51515151],[0x6a6a6a6a,0x23232323]];
                   for(var w2i=0; w2i<w2pairs.length && !rig2; w2i++){
                     try{
-                      w2=new Worker("rpc_worker.js?v="+Date.now()); keep.push(w2);
+                      w2=new Worker("rpc_worker.js"); keep.push(w2);
                       rpc402=makeRpc398(w2);
                       rig2=await makeWorkerRig(rpc402,w2,w2pairs[w2i][0],w2pairs[w2i][1],"w2_"+w2i);
                     }catch(e){ plog("X1408S-W2TRY","i="+w2i+" err="+String(e)); }
@@ -759,7 +1084,7 @@ function run(){
                   var parkSpecs=new Array(PARK_N);
                   await Promise.all(Array.apply(null,{length:PARK_N}).map(function(_,piw){
                     return (async function(){
-                      var ww=new Worker("rpc_worker.js?v="+Date.now()); keep.push(ww);
+                      var ww=new Worker("rpc_worker.js"); keep.push(ww);
                       var rc=makeRpc398(ww);
                       await rc("ping");
                       var lo=(0x50000000 + piw*0x20000)>>>0, hi=(0x60000000 + piw*0x20000)>>>0;
@@ -1070,10 +1395,10 @@ function run(){
                     var delayC=0;
                     var preCalls=sprayCalls.slice(0,1);
                     var raceCalls=[];
-                    for(var dm=1; dm<18; dm++) raceCalls.push(sprayCalls[dm]);
+                    for(var dm=1; dm<18 && dm<sprayCalls.length; dm++) raceCalls.push(sprayCalls[dm]);
                     for(var sc=0; sc<0; sc++) raceCalls.push({num:41,args:[fd398]});
                     raceCalls.push({num:41,args:[fd398],save:rig2.F+0x08n});
-                    for(var sw=18; sw<115; sw++) raceCalls.push(sprayCalls[sw]);
+                    for(var sw=18; sw<115 && sw<sprayCalls.length; sw++) raceCalls.push(sprayCalls[sw]);
                     var TS=PAD+0xf00n;
                     RW.write64(TS,0n); RW.write64(TS+8n,1000000n);
                     var postCalls=[];
@@ -1693,6 +2018,7 @@ function run(){
                                   var __rvDup=RW.read64(SCR);
                                   ;
                                   try{ window.__hold=[keep,pool,dv,srcView]; }catch(e){}
+                                  try{ plog("X1408S-DONE","ok"); }catch(e){}
                                   var __hb=0;
                                   setInterval(function(){ __hb++; try{ ; }catch(e){} }, 1000);
                                   ;
@@ -1739,115 +2065,340 @@ function run(){
 var __started=false;
 function __go(){ if(__started) return; __started=true; try{ var b=document.getElementById("b"); b.className="off"; b.disabled=true; }catch(e){} setTimeout(run,0); }
 document.getElementById("b").onclick=__go;
-// Auto-start after the output panel is ready.
-window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:true});
 
 </script>
 <script>
 (function () {
-  var logEl = document.getElementById("log");
-  var stEl = document.getElementById("hdr-st");
-  var barEl = document.getElementById("bar");
-  var fillEl = document.getElementById("fill");
-  var btn = document.getElementById("b");
-  var goldBtn = document.getElementById("btn-hen");
+  var HISTORY_KEY = 'ps4jb-run-history';
+  var MODELKEY = 'ps4jb-model';
+  var START_KEY = 'fb_1405_start';
+  var logEl = document.getElementById('log');
+  var btn = document.getElementById('b');
+  var splash = document.getElementById('splash');
+  var loader = document.getElementById('loader');
+  var statusEl = document.getElementById('status');
+  var elapsedEl = document.getElementById('elapsedMsg');
+  var doneLabelEl = document.getElementById('doneLabel');
+  var dbgStageEl = document.getElementById('dbgStage');
+  var stuckTimer = 0;
+  var plGoldhen = document.getElementById('plGoldhen');
+  var plGoldhenTag = document.getElementById('plGoldhenTag');
   var lines = [];
   var LOGMAX = 400;
   var origPlog = window.plog;
+  var origGo = window.__go;
+  var elapsedStart = 0;
+  var elapsedFinalMs = 0;
+  var finished = false;
+  var sentDone = false;
 
-  function setSt(text, cls) {
-    if (!stEl) return;
-    stEl.textContent = text;
-    stEl.className = "st" + (cls ? " " + cls : "");
+  function setText(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = v;
   }
-  function classFor(text) {
-    if (/FAIL|ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN/i.test(text)) return "bad";
-    if (/RETRY|WARN|NO WIN/i.test(text)) return "warn";
-    if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
-    return "";
+  function formatElapsed(ms) {
+    return Math.floor(Math.max(0, +ms) / 1000) + 's';
   }
-  function addLine(text, forceCls) {
-    lines.push(text);
+  function formatLocalDateTime(ms) {
+    var d = new Date(typeof ms === 'number' ? ms : Date.now());
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function loadHistory() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function renderHistory() {
+    var list = document.getElementById('historyList');
+    var empty = document.getElementById('historyEmpty');
+    if (!list) return;
+    var arr = loadHistory();
+    list.innerHTML = '';
+    if (!arr.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    for (var i = 0; i < Math.min(arr.length, 6); i++) {
+      var e = arr[i];
+      var row = document.createElement('div');
+      row.className = 'hrow';
+      var left = document.createElement('span');
+      left.className = 'hmeta';
+      if (e.ts) {
+        var ds = document.createElement('span');
+        ds.className = 'hdate';
+        ds.textContent = formatLocalDateTime(e.ts);
+        left.appendChild(ds);
+      }
+      var right = document.createElement('span');
+      right.className = (e.result === 'ok' ? 'ok' : 'fail') + ' hdur';
+      var dur = e.duration || (e.ms != null ? formatElapsed(e.ms) : '');
+      right.textContent = (e.result === 'ok' ? 'OK' : 'FAIL') + (dur ? ('  ' + dur) : '');
+      row.appendChild(left);
+      row.appendChild(right);
+      list.appendChild(row);
+    }
+  }
+  function recordRun(result) {
+    var ms = elapsedFinalMs || (elapsedStart ? (Date.now() - elapsedStart) : 0);
+    var arr = loadHistory();
+    arr.unshift({
+      ts: Date.now(),
+      chain: 'FontFace',
+      fw: '14.05',
+      result: result,
+      ms: ms,
+      duration: formatElapsed(ms)
+    });
+    if (arr.length > 12) arr = arr.slice(0, 12);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); } catch (e) {}
+    renderHistory();
+  }
+  (function bindHistoryClear() {
+    var clr = document.getElementById('historyClear');
+    if (!clr) return;
+    function go() {
+      if (!window.confirm || window.confirm('Clear run history?')) {
+        try { localStorage.setItem(HISTORY_KEY, '[]'); } catch (e) {}
+        renderHistory();
+      }
+    }
+    clr.onclick = go;
+    clr.onkeydown = function (e) {
+      var k = e.keyCode || e.which;
+      if (k === 13 || k === 32) { go(); if (e.preventDefault) e.preventDefault(); }
+    };
+  })();
+
+  function setRunStep(step) {
+    var box = document.getElementById('runSteps');
+    if (!box) return;
+    var items = box.querySelectorAll('.rstep');
+    for (var i = 0; i < items.length; i++) {
+      var n = parseInt(items[i].getAttribute('data-step'), 10);
+      var cls = 'rstep';
+      if (step >= 3 || n < step) cls += ' done';
+      else if (n === step) cls += ' active';
+      items[i].className = cls;
+    }
+  }
+  function showRunning() {
+    if (!elapsedStart) {
+      try {
+        var saved = parseInt(sessionStorage.getItem(START_KEY) || '0', 10);
+        elapsedStart = saved > 0 ? saved : Date.now();
+        sessionStorage.setItem(START_KEY, String(elapsedStart));
+      } catch (e) {
+        elapsedStart = Date.now();
+      }
+    }
+    if (splash) splash.hidden = true;
+    if (loader) loader.hidden = false;
+    document.body.className = 'running';
+    if (statusEl) statusEl.textContent = 'Preparing...';
+    window.__stRender = function (cur) {
+        if (!dbgStageEl) return;
+        var rows = dbgStageEl.querySelectorAll('.st-row');
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          var ic = r.querySelector('.st-ic');
+          if (i < cur) {
+            r.className = 'st-row done';
+            if (ic) ic.innerHTML = '&#10003;';
+          } else if (i === cur) {
+            r.className = 'st-row active';
+            if (ic) ic.innerHTML = '&#9679;';
+          } else {
+            r.className = 'st-row';
+            if (ic) ic.innerHTML = '&#9675;';
+          }
+        }
+      };
+      if (dbgStageEl) {
+        window.__stIdx = 0;
+        window.__stRender(0);
+      }
+    setRunStep(1);
+    if (stuckTimer) clearTimeout(stuckTimer);
+    stuckTimer = setTimeout(function () {
+      if (finished) return;
+      if (statusEl) statusEl.textContent = 'Stuck (120s+) - Refresh or Restart PS4';
+      sendTail('TIMEOUT-120S');
+    }, 120000);
+  }
+  function finishOk() {
+    if (finished) return;
+    finished = true;
+    if (stuckTimer) { clearTimeout(stuckTimer); stuckTimer = 0; }
+    elapsedFinalMs = elapsedStart ? (Date.now() - elapsedStart) : 0;
+    try { sessionStorage.removeItem(START_KEY); } catch (e) {}
+    try { sessionStorage.setItem('fb_jb_done', '1'); } catch (e) {}
+    if (elapsedEl) elapsedEl.textContent = formatElapsed(elapsedFinalMs);
+    if (doneLabelEl) { doneLabelEl.textContent = 'DONE'; doneLabelEl.className = 'ok'; }
+    if (plGoldhen) plGoldhen.className = 'hi-chip ok';
+    if (plGoldhenTag) plGoldhenTag.textContent = 'OK';
+    setRunStep(3);
+    if (window.__stRender) { window.__stIdx = 6; window.__stRender(6); }
+    if (splash) splash.hidden = true;
+    if (loader) loader.hidden = false;
+    document.body.className = 'done';
+    recordRun('ok');
+  }
+  function finishFail() {
+    if (finished) return;
+    finished = true;
+    elapsedFinalMs = elapsedStart ? (Date.now() - elapsedStart) : 0;
+    try { sessionStorage.removeItem(START_KEY); } catch (e) {}
+    if (elapsedEl) elapsedEl.textContent = formatElapsed(elapsedFinalMs);
+    if (doneLabelEl) { doneLabelEl.textContent = 'FAILED'; doneLabelEl.className = 'bad'; }
+    if (splash) splash.hidden = true;
+    if (loader) loader.hidden = false;
+    document.body.className = 'fail';
+    recordRun('fail');
+  }
+
+  function addLine(text) {
+    var dt = elapsedStart ? ((Date.now() - elapsedStart) / 1000).toFixed(1) : '0.0';
+    lines.push('+' + dt + 's  ' + text);
     if (lines.length > LOGMAX) lines.shift();
     if (!logEl) return;
-    var row = document.createElement("div");
+    var row = document.createElement('div');
     row.textContent = text;
-    var cls = forceCls || classFor(text);
-    if (cls) row.className = cls;
     logEl.appendChild(row);
     while (logEl.childNodes.length > LOGMAX) logEl.removeChild(logEl.firstChild);
-    logEl.scrollTop = logEl.scrollHeight;
   }
-  var sentDone = false;
-  function sendTail(reason) {
-    try {
-      var txt = "KEX14 " + reason + " attempt=" + (window.__kexAttempt || 1) + "\n" + lines.join("\n") + "\n";
-      if (navigator.sendBeacon) navigator.sendBeacon("/result", txt);
-    } catch (e) {}
-  }
-  function statusFor(tag, detail) {
-    var s = tag + " " + (detail || "");
-    if (tag === "X1408S-DONE") {
-      setSt("DONE", "ok");
-      if (barEl) barEl.className = "ok";
-      if (fillEl) fillEl.style.width = "100%";
-      if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
-      addLine("KEX  GoldHEN launched", "ok");
-      return;
-    }
-    if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
-      setSt(/RETRY|NOWIN/.test(tag) ? "RETRY" : "FAIL", "bad");
-      if (barEl) barEl.className = "bad";
-      return;
-    }
-    if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
-      setSt("KERNEL", "run");
-    } else if (/^X1408S-(WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)) {
-      setSt("KERNEL", "run");
-    } else if (/^X1408S-/.test(tag)) {
-      setSt("RUN", "run");
-    }
-  }
+  function sendTail() {}
+
+  window.__go = function () {
+    showRunning();
+    if (typeof origGo === 'function') origGo();
+  };
+  if (btn) btn.onclick = window.__go;
 
   window.plog = function (tag, detail) {
-    try {
-      if (origPlog) origPlog(tag, detail);
-    } catch (e) {}
-    var text = String(tag || "") + (detail === undefined || detail === null || detail === "" ? "" : "  " + String(detail));
+    try { if (origPlog) origPlog(tag, detail); } catch (e) {}
+    var t = String(tag || '');
+    var text = t + (detail === undefined || detail === null || detail === '' ? '' : '  ' + String(detail));
     addLine(text);
-    try { statusFor(String(tag || ""), detail); } catch (e) {}
-    if (!sentDone && String(tag || "") === "X1408S-DONE") {
-      sentDone = true;
-      sendTail("DONE");
+    if (t === 'X1408S-DONE') {
+      finishOk();
+      if (!sentDone) { sentDone = true; sendTail('DONE'); }
+      return;
     }
-    if (String(tag || "") === "X1408S-RETRY") sendTail("RETRY");
+    if (t === 'X1408S-RETRY') {
+      if (statusEl) statusEl.textContent = 'Please wait...';
+      sendTail('RETRY');
+      return;
+    }
+    if (dbgStageEl && t && window.__stRender) {
+      var nextIdx = -1;
+      if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED)/.test(t)) nextIdx = 0;
+      else if (/^X1408S-(STR|ACC|VT|VTAB|SLOTS|CANDS|FOUND|BASE64|VER|PRE|CF|PTR|JS|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST)/.test(t)) nextIdx = 1;
+      else if (/^X1408S-(START|GOLDFETCH|DCE|WORKER|WENTER|G-T)/.test(t)) nextIdx = 2;
+      else if (/^X1408S-(SCANSOCK|MCP|MC-ENUM|MCENUM|MC-FOUND|SCAN|RIG|W1-READY|W2TRY|W2-READY)/.test(t)) nextIdx = 3;
+      else if (/^X1408S-(PSPAWN|PMISS|PWIREERR|PARKS|CMD|MAP|PAYMAP|SPRAY|SETRL|GETRL|PERS|HIMAP|LOGSOCK|SETUP|SUB0R|STOP|PREFILL)/.test(t)) nextIdx = 4;
+      else if (t === 'X1408S-DONE') nextIdx = 6;
+      if (nextIdx >= 0) {
+        var prevIdx = typeof window.__stIdx === 'number' ? window.__stIdx : 0;
+        if (nextIdx > prevIdx) {
+          window.__stIdx = nextIdx;
+          window.__stRender(window.__stIdx);
+        }
+      }
+    }
+    if (/^X1408S-(START|WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN|PSPAWN|PARKS)/.test(t)) {
+      if (statusEl) statusEl.textContent = 'Please wait...';
+      setRunStep(2);
+    }
+
+    if (/^(X1408S-FAIL|X1408S-ABORT|X1408S-WORKER-INIT-FAIL)$/.test(t)) {
+      finishFail();
+    }
   };
 
-  // Preserve the retry counter across the page's own reload.
   try {
-    window.__kexAttempt = (parseInt(sessionStorage.getItem("x1408s_try") || "0", 10) || 0) + 1;
+    window.__kexAttempt = (parseInt(sessionStorage.getItem('x1408s_try') || '0', 10) || 0) + 1;
   } catch (e) { window.__kexAttempt = 1; }
 
-  var m = /PlayStation/.test(navigator.userAgent || "");
-  setSt("READY", "");
-  addLine("MANSOOR0X  //  PS4 14.05  //  GoldHEN", "dim");
-  addLine("KEX  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
-  addLine("MANSOOR0X  automatic start enabled", "dim");
+  var model = '-';
+  try { model = localStorage.getItem(MODELKEY) || ''; } catch (e) {}
+  if (!model) model = 'PlayStation 4';
+  setText('hiModel', model);
+  setText('ldModel', model);
+  setText('hiFw', '14.05');
+  setText('ldFw', '14.05');
+  setText('hiChain', 'FontFace');
+  setText('ldChain', 'FontFace');
+  var ht = document.querySelector('.home-title');
+  if (ht) ht.innerHTML = '<span class="wk">PS4</span> 14.05 Jailbreak';
+  var tm = document.getElementById('titleMsg');
+  if (tm) tm.innerHTML = '<span class="wk">PS4</span> 14.05 Jailbreak';
+  var ph = document.getElementById('payloadHint');
+  if (ph) ph.textContent = 'GoldHEN for FW 14.05';
+  renderHistory();
 
-  if (btn) {
-    btn.addEventListener("click", function () {
-      setSt("RUN", "run");
-      addLine("KEX  ROOT pressed - wait, do not close or reload", "warn");
-    });
-  }
-  window.addEventListener("error", function (e) {
-    addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
-    sendTail("JS-ERR");
+  window.addEventListener('error', function (e) {
+    addLine('JS-ERR  ' + (e && e.message ? e.message : 'error'));
+    sendTail('JS-ERR');
   });
-  window.addEventListener("pagehide", function () {
-    sendTail("PAGEHIDE");
+  window.addEventListener('pagehide', function () {
+    sendTail('PAGEHIDE');
   });
+
+  try {
+    if (location.hash === '#auto' && window.history && history.replaceState) {
+      history.replaceState(null, '', location.pathname);
+    }
+    var already = sessionStorage.getItem('fb_jb_done') === '1';
+    var runOnce = sessionStorage.getItem('fb_1405_run_once') === '1';
+    if (runOnce) sessionStorage.removeItem('fb_1405_run_once');
+    var attNow = parseInt(sessionStorage.getItem('x1408s_try') || '0', 10) || 0;
+    if (already) {
+      setText('sub', 'Already jailbroken this session.');
+    } else if (runOnce) {
+      showRunning();
+      setTimeout(function () { window.__go(); }, 150);
+    }
+  } catch (e) {}
 })();
 </script>
+
+<script>
+/* Offline cache status (legacy AppCache; available only in supporting browsers). */
+(function () {
+  if (!("applicationCache" in window)) return;
+  var appCache = window.applicationCache;
+  var log = document.getElementById("log");
+  function note(message) {
+    if (!log) return;
+    var row = document.createElement("div");
+    row.textContent = "OFFLINE CACHE  " + message;
+    row.style.cssText = "color:#b9a0d8;font-size:10px;line-height:1.5;word-break:break-word";
+    log.appendChild(row);
+  }
+  appCache.addEventListener("cached", function () {
+    note("READY Ã¢â‚¬â€ this page is available offline.");
+  }, false);
+  appCache.addEventListener("updateready", function () {
+    try { appCache.swapCache(); } catch (e) {}
+    note("UPDATED Ã¢â‚¬â€ cached version is ready.");
+  }, false);
+  appCache.addEventListener("obsolete", function () {
+    note("Manifest is obsolete; reload while online.");
+  }, false);
+  appCache.addEventListener("error", function () {
+    note("CACHE ERROR Ã¢â‚¬â€ check that cache.appcache is served as text/cache-manifest.");
+  }, false);
+  appCache.addEventListener("noupdate", function () {
+    note("UP TO DATE.");
+  }, false);
+  if (appCache.status === appCache.CACHED) note("READY Ã¢â‚¬â€ offline cache is available.");
+  else if (appCache.status === appCache.UNCACHED) note("Waiting for the first online cache download.");
+})();
+</script>
+
 </body>
 </html>
