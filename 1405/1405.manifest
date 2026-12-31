@@ -1,11 +1,12 @@
 CACHE MANIFEST
-# yova2flash-20261203-v1-1405
+# yova2flash-20261203-v1-1405-ui
 
 CACHE:
 index.html
 goldhen.bin
 f.ttf
 rpc_worker.js
+logo.jpeg
 
 NETWORK:
 *
